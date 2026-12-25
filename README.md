@@ -1,0 +1,2 @@
+# dankeserwiderungen
+Interaktive Visualisierungen und Fragebogenbeispiele zur Masterarbeit über deutsche Dankeserwiderungen
