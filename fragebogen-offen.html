@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
+<title>Offenes Frageformat – Umzug</title>
+<style>
+:root{color-scheme:light;--bg:#FAF9F6;--ink:#163F45;--accent:#426B69;--orange:#8F4400;--line:#c5cfcc}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#292929;font:16px/1.55 Arial,sans-serif}main{max-width:760px;margin:auto;padding:clamp(16px,4vw,36px)}h1{font-size:clamp(23px,4vw,29px);line-height:1.2;color:var(--ink);margin:0 0 8px}h2{font-size:20px;color:var(--ink);margin:0 0 12px}.eyebrow{font-size:13px;font-weight:bold;letter-spacing:.06em;text-transform:uppercase;color:var(--accent);margin:0 0 8px}.meta{color:var(--orange);font-size:14px;margin:0 0 18px}.stimulus{border-left:4px solid var(--accent);padding:4px 0 4px 17px;margin:20px 0 25px}.stimulus p{margin:0 0 8px}.stimulus p:last-child{margin-bottom:0}fieldset{border:1px solid var(--line);border-radius:8px;padding:17px;margin:0;min-width:0}legend{font-weight:bold;color:var(--ink);padding:0 7px}.choice{display:flex;align-items:flex-start;gap:10px;padding:9px 0;cursor:pointer}input[type=radio]{accent-color:var(--accent);width:20px;height:20px;margin:2px 0 0;flex-shrink:0}textarea{display:block;width:100%;min-height:84px;resize:vertical;font:inherit;color:#292929;background:#fff;border:1px solid #879e99;border-radius:5px;padding:10px;margin:3px 0 10px}textarea:disabled{background:#eeefed}button{font:inherit;font-weight:bold;padding:10px 15px;border:1px solid var(--accent);background:transparent;color:var(--ink);border-radius:5px;cursor:pointer;min-height:44px}button:hover{background:#e5ece9}button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #0072B2;outline-offset:3px}.actions{display:flex;justify-content:flex-end;margin-top:16px}.note{font-size:13px;color:#4b5755;margin:16px 0 0}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}@media(max-width:420px){fieldset{padding:12px}.stimulus{padding-left:12px}.actions button{width:100%}} 
+</style>
+</head>
+<body><main>
+<p class="eyebrow">Fragebogenbeispiel · Offenes Frageformat</p>
+<h1>Szenario: Umzug</h1><p class="meta">Hohe Imposition</p>
+<div class="stimulus"><p>Sie sind zu Hause, als unerwartet ein Freund anruft.</p><p>Freund: „Könntest du mir heute beim Umzug helfen?“</p><p>Sie fahren zu ihm und helfen ihm beim Tragen.</p><p>Ihr Freund bedankt sich sehr bei Ihnen.</p></div>
+<fieldset><legend>Probieren Sie es selbst aus</legend>
+<label class="choice"><input type="radio" name="antwort" id="ja"> <span>Sie antworten ihm:</span></label>
+<label class="sr" for="antwort">Ihre freie Dankeserwiderung</label><textarea id="antwort" autocomplete="off" placeholder="Ihre Antwort …"></textarea>
+<label class="choice"><input type="radio" name="antwort" id="nein"> <span>Ich würde in dieser Situation nichts sagen.</span></label>
+</fieldset><div class="actions"><button type="button" id="reset">Beispiel zurücksetzen</button></div>
+<p class="note">Interaktive Nachbildung einer Aufgabe aus dem Originalfragebogen. Ihre Eingaben dienen ausschließlich der Veranschaulichung. Sie werden weder abgesendet noch von dieser Anwendung gespeichert.</p><p class="sr" role="status" id="status"></p>
+</main><script>
+'use strict';const ja=document.getElementById('ja'),nein=document.getElementById('nein'),antwort=document.getElementById('antwort'),status=document.getElementById('status');function reset(){ja.checked=false;nein.checked=false;antwort.disabled=false;antwort.value='';}ja.addEventListener('change',()=>{antwort.disabled=false;});nein.addEventListener('change',()=>{antwort.disabled=true;antwort.value='';});antwort.addEventListener('input',()=>{ja.checked=true;});document.getElementById('reset').addEventListener('click',()=>{reset();status.textContent='Das Beispiel wurde zurückgesetzt.';ja.focus();});window.addEventListener('pageshow',reset);
+</script></body></html>
